@@ -1,0 +1,17 @@
+name: Issue Comment Workflow
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  print-comment-info:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Print Issue/PR Number and Comment
+        run: |
+          echo "Comment was added to issue/PR #${{ github.event.issue.number }}"
+          echo "Comment text: ${{ github.event.comment.body }}"
+          echo "Comment author: ${{ github.event.comment.user.login }}"
+          echo "Created at: ${{ github.event.comment.created_at }}"
